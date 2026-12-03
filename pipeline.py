@@ -39,14 +39,31 @@ Sadece JSON döndür: {{"title":"...","spoiler":true,"hashtags":["#anime",...],"
 def write_script(anime):
     prompt = PROMPT.format(anime=anime)
     if os.getenv("GEMINI_API_KEY"):
-        model = os.getenv("GEMINI_MODEL", "gemini-3.7-flash")
-        r = requests.post(
-            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
-            params={"key": os.environ["GEMINI_API_KEY"]}, timeout=120,
-            json={"contents": [{"parts": [{"text": prompt}]}],
-                  "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
-        r.raise_for_status()
-        txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+        models = [m for m in [os.getenv("GEMINI_MODEL"), "gemini-3.7-flash", "gemini-3.8-flash", "gemini-3.6-flash"] if m]
+        txt, last = None, ""
+        for model in models:
+            for attempt in range(4):
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+                    params={"key": os.environ["GEMINI_API_KEY"]}, timeout=180,
+                    json={"contents": [{"parts": [{"text": prompt}]}],
+                          "generationConfig": {"responseMimeType": "application/json", "temperature": 0.9}})
+                if r.ok:
+                    try:
+                        txt = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    except (KeyError, IndexError):
+                        last = f"{model}: bos yanit {r.text[:300]}"
+                    if txt: print("model:", model); break
+                else:
+                    last = f"{model}: HTTP {r.status_code} {r.text[:300]}"
+                print("UYARI", last)
+                if r.status_code in (429, 500, 503) or r.ok:
+                    time.sleep(10 * (attempt + 1))
+                else:
+                    break
+            if txt: break
+        if txt is None:
+            raise RuntimeError("Gemini cevap vermedi. Son hata: " + last)
     else:
         from anthropic import Anthropic
         txt = Anthropic().messages.create(model=os.getenv("CLAUDE_MODEL", "claude-sonnet-5-5"),
