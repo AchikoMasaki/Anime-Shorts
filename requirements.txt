@@ -1,0 +1,4 @@
+# anthropic>=0.40  (sadece Claude kullanacaksan)
+edge-tts>=6.1.9
+requests>=2.31
+Pillow>=10.0
