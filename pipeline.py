@@ -22,18 +22,70 @@ def pick_anime():
     return choice
 
 # ---------- 2) senaryo (Gemini ücretsiz katman | Claude opsiyonel) ----------
-PROMPT = """Sen bir Türk anime TikTok anlatıcısısın. "{anime}" animesinin hikayesini 45-55 saniyelik
-dikey videoda anlat. Referans tarz: karanlık, merak uyandıran, kısa cümleli "bu hikayeyi biliyor muydun" anlatımı.
-Kurallar:
-- Dil: Türkçe. İlk cümle güçlü kanca. Son cümle yorum/takip çağrısı. Anime adını SÖYLEME ve yazma.
-- Her sahnede vurgulanacak 1 kelimeyi *yıldız* içine al (ör. "Kızına *ihanet* etti").
-- 9-11 sahne. Her sahne: "narration" (max 12 kelime) ve "visual" (İNGİLİZCE).
-- TELİF KURALI (çok önemli): "visual" alanında isim, marka, stüdyo, ikonik kostüm/saç/amblem/silah GEÇMESİN.
-  Karakterleri ARKETİP olarak tarif et: "a hulking silent giant", "a young girl with a green beanie" gibi YASAK
-  (çok spesifik); onun yerine "a tall guardian figure", "a frightened girl kneeling", "two hooded kidnappers",
-  "a lonely traveler" gibi genel arketipler kullan. Orijinal sahneyi birebir tarif etme, atmosferi ve duyguyu tarif et.
-- Her "visual" şunu içersin: kompozisyon, ruh hali ve renk (warm orange / crimson / teal / cold white).
-- Spoiler içeriyorsa "spoiler": true.
+PROMPT = """Create a dark, cinematic anime storytelling video for TikTok, inspired by high-quality dark anime manga storytelling edits.
+
+VIDEO FORMAT:
+- Vertical 9:16 aspect ratio
+- 1080x1920 resolution
+- 45–60 seconds duration
+- Fast-paced cinematic storytelling
+- Professional anime documentary aesthetic
+
+VISUAL STYLE:
+Use a dark Japanese manga-inspired illustration style with dramatic lighting, deep black shadows, strong silhouettes, and atmospheric backgrounds.
+
+Color palette:
+- Deep black
+- Dark crimson red
+- Burnt orange
+- Muted purple
+- Cold grey
+- Selective neon pink highlights
+
+SCENE DESIGN:
+Each scene must look like a dramatic anime manga illustration.
+Use cinematic camera angles, dramatic character poses, atmospheric environments, and detailed backgrounds.
+
+Include:
+- Slow cinematic zoom-ins
+- Subtle camera movements
+- Parallax depth effects
+- Dramatic close-ups
+- Silhouette reveals
+- Smooth transitions between scenes
+
+STORYTELLING:
+Tell a mysterious, emotional, and suspenseful anime story.
+Start with a powerful hook in the first 2 seconds.
+Reveal information gradually to maintain curiosity.
+Every scene should introduce a new visual element or story detail.
+Build tension toward a dramatic climax.
+End with a memorable revelation or cliffhanger.
+
+SUBTITLES:
+Use large, bold, uppercase subtitles in the lower-middle area.
+Most words should be white.
+Highlight important emotional words in bright red.
+Use thick black outlines and strong readability.
+Display only short phrases at a time.
+
+AUDIO:
+Use dark cinematic background music.
+Add subtle atmospheric sound effects, dramatic impacts, and transition sounds.
+Keep narration clear and emotionally engaging.
+
+EDITING:
+Maintain a fast but understandable rhythm.
+Change the visual composition every 2–4 seconds.
+Use cinematic cuts, slow zooms, and dramatic pauses.
+Avoid static scenes.
+
+IMPORTANT:
+Maintain consistent character appearance, clothing, proportions, and art direction throughout the entire video.
+Do not use random visual styles.
+Do not make the result look like a generic slideshow.
+
+The final result should look like a professionally edited viral dark anime storytelling TikTok video.
 Sadece JSON döndür: {{"title":"...","spoiler":true,"hashtags":["#anime",...],"scenes":[{{"narration":"...","visual":"..."}}]}}"""
 
 def write_script(anime):
