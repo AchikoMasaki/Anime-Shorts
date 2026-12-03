@@ -39,7 +39,7 @@ Sadece JSON döndür: {{"title":"...","spoiler":true,"hashtags":["#anime",...],"
 def write_script(anime):
     prompt = PROMPT.format(anime=anime)
     if os.getenv("GEMINI_API_KEY"):
-        model = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+        model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
         r = requests.post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             params={"key": os.environ["GEMINI_API_KEY"]}, timeout=120,
